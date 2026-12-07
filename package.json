@@ -1,0 +1,19 @@
+{
+  "name": "maternal-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maternal Platform Android wrapper for the nursing learning platform",
+  "scripts": {
+    "android:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3",
+    "@capacitor/filesystem": "^7.1.4",
+    "@capacitor-community/file-opener": "^7.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.4.3"
+  }
+}

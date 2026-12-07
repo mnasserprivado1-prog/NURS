@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flash Cards</title>
+<link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+<header class="site-header small">
+  <a href="#" id="backToQuiz" class="back-link">→ المحاضرة</a>
+  <h1 id="fcTitle">Flash Cards</h1>
+  <p class="byline" id="fcSubtitle"></p>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="fcFilters" class="fc-filters hidden">
+    <button class="fc-filter active" data-filter="all">الكل</button>
+    <button class="fc-filter" data-filter="mcq">MCQ</button>
+    <button class="fc-filter" data-filter="tf">True / False</button>
+    <button class="fc-filter" data-filter="unknown">محتاج مراجعة</button>
+  </div>
+
+  <section id="fcDeck" class="fc-deck hidden">
+    <div class="fc-meta">
+      <span id="fcCounter"></span>
+      <span id="fcKnownStat"></span>
+    </div>
+    <div class="fc-bar"><div id="fcBarFill"></div></div>
+
+    <div class="fc-scene" id="fcScene" tabindex="0" aria-label="اضغط لقلب الكارت">
+      <div class="fc-card" id="fcCard">
+        <div class="fc-face fc-front">
+          <span class="fc-tag" id="fcTag"></span>
+          <div class="fc-text" id="fcFront"></div>
+          <span class="fc-hint">اضغط لإظهار الإجابة</span>
+        </div>
+        <div class="fc-face fc-back">
+          <span class="fc-tag">الإجابة</span>
+          <div class="fc-answer" id="fcAnswer"></div>
+          <div class="fc-expl" id="fcExpl"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fc-rate hidden" id="fcRate">
+      <button class="fc-btn-unknown" id="fcUnknown">✗ محتاج مراجعة</button>
+      <button class="fc-btn-known" id="fcKnown">✓ عرفتها</button>
+    </div>
+
+    <div class="fc-nav">
+      <button class="btn-secondary" id="fcPrev">→ السابق</button>
+      <button class="btn-secondary" id="fcShuffle">🔀 خلط</button>
+      <button class="btn-secondary" id="fcNext">التالي ←</button>
+    </div>
+    <p class="fc-keys">مسافة = قلب الكارت · الأسهم = تنقل</p>
+  </section>
+
+  <section id="fcEmpty" class="fc-empty hidden"></section>
+</main>
+
+<footer class="site-footer">
+  <p>Maternal Platform · by MN &amp; M.SH</p>
+</footer>
+
+<script src="js/data/registry.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/flashcards.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محاضرات PDF</title>
+<link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+<header class="site-header small">
+  <a href="index.html" class="back-link" id="backLink">→ المادة</a>
+  <h1 id="pdfTitle">محاضرات PDF</h1>
+  <p class="byline">by MN &amp; M.SH</p>
+  <div class="header-actions">
+    <button type="button" class="theme-toggle" onclick="
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      this.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    ">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <h2 class="section-title">حمّل المحاضرات PDF</h2>
+  <div id="pdfList" class="lectures-list"></div>
+</main>
+
+<footer class="site-footer">
+  <p>Maternal Platform · by MN &amp; M.SH</p>
+</footer>
+
+<script src="js/data/registry.js"></script>
+<script src="js/data/pdfs.js"></script>
+<script>
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = '☀️';
+  }
+
+  (function () {
+    const subjectId = new URLSearchParams(location.search).get("subject");
+    const subject = SUBJECTS[subjectId];
+    if (!subject) { location.href = "index.html"; return; }
+
+    document.title = "PDF — " + subject.titleAr;
+    document.getElementById("pdfTitle").textContent = "📄 PDF — " + subject.titleAr;
+    document.getElementById("backLink").href = "subject.html?subject=" + subjectId;
+
+    const files = (typeof PDF_FILES !== "undefined" && PDF_FILES[subjectId]) || [];
+    const list = document.getElementById("pdfList");
+
+    if (!files.length) {
+      list.innerHTML = '<div class="pdf-empty">📂 المحاضرات PDF هتترفع قريباً</div>';
+      return;
+    }
+
+    files.forEach((f, i) => {
+      const url = "pdfs/" + subjectId + "/" + f.file;
+      const row = document.createElement("div");
+      row.className = "lecture-row";
+
+      const name = document.createElement("a");
+      name.className = "lecture-item";
+      name.style.flex = "1";
+      name.href = url;
+      name.target = "_blank";
+      name.rel = "noopener";
+      name.innerHTML = '<span class="lecture-num">' + (i + 1) + '</span><span class="lecture-name"></span>';
+      name.querySelector(".lecture-name").textContent = f.title;
+
+      const dl = document.createElement("a");
+      dl.className = "lecture-cards-btn";
+      dl.href = url;
+      dl.setAttribute("download", f.file);
+      dl.innerHTML = "⬇️ <span>تحميل</span>";
+
+      // Android APK: copy the bundled PDF to app cache, then open it
+      // with any installed PDF reader through the native Android chooser.
+      async function openPdfInAndroid(event) {
+        if (!window.Capacitor || !window.Capacitor.isNativePlatform || !window.Capacitor.isNativePlatform()) return;
+        event.preventDefault();
+        const originalText = name.querySelector(".lecture-name").textContent;
+        try {
+          const plugins = window.Capacitor.Plugins || {};
+          const Filesystem = plugins.Filesystem;
+          const FileOpener = plugins.FileOpener;
+          if (!Filesystem || !FileOpener) throw new Error("PDF plugins are not available");
+          const Directory = { Cache: "CACHE" };
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("PDF not found");
+          const blob = await response.blob();
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(",")[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+          });
+          const safeName = f.file.replace(/[^a-zA-Z0-9._-]/g, "_");
+          const saved = await Filesystem.writeFile({
+            path: `maternal-pdfs/${subjectId}-${safeName}`,
+            data: base64,
+            directory: Directory.Cache,
+            recursive: true
+          });
+          const fileUri = await Filesystem.getUri({
+            path: `maternal-pdfs/${subjectId}-${safeName}`,
+            directory: Directory.Cache
+          });
+          await FileOpener.open({ filePath: fileUri.uri || saved.uri, contentType: "application/pdf" });
+        } catch (error) {
+          console.error("Unable to open PDF with external reader:", error);
+          alert("تعذر فتح الملف بتطبيق PDF خارجي. تأكد من وجود قارئ PDF على الهاتف، أو استخدم زر التحميل.");
+        }
+      }
+      name.addEventListener("click", openPdfInAndroid);
+      dl.addEventListener("click", openPdfInAndroid);
+
+      row.appendChild(name);
+      row.appendChild(dl);
+      list.appendChild(row);
+
+      // لو الملف لسه مترفعش: نخلي الصف "قريباً"
+      fetch(url, { method: "HEAD" }).then((r) => {
+        if (!r.ok) markSoon(row, name, dl);
+      }).catch(() => {});
+    });
+
+    function markSoon(row, name, dl) {
+      row.classList.add("pdf-soon");
+      name.removeAttribute("href");
+      dl.remove();
+      const tag = document.createElement("span");
+      tag.className = "lecture-meta";
+      tag.textContent = "قريباً";
+      name.appendChild(tag);
+    }
+  })();
+</script>
+</body>
+</html>

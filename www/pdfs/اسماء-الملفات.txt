@@ -1,0 +1,118 @@
+
+## nursing-theory  (تمريض نسا نظري)
+anatomy-female-repro.pdf   <-  Anatomy of Female Reproductive System
+female-bony-pelvis.pdf   <-  The Female Bony Pelvis
+menstrual-cycle.pdf   <-  Physiology of the Menstrual Cycle
+fertilization-implantation.pdf   <-  Fertilization and Implantation
+feto-pelvic.pdf   <-  Feto Pelvic Relationship
+diagnosis-pregnancy.pdf   <-  Diagnosis of Pregnancy & Physiological Changes
+antenatal-care.pdf   <-  Antenatal Care
+normal-labor.pdf   <-  Physiology of Normal Labor
+postpartum-changes.pdf   <-  Physiological & Psychological Changes during Postpartum
+bleeding-early.pdf   <-  Bleeding in Early Pregnancy
+bleeding-late.pdf   <-  Bleeding in Late Pregnancy
+pih.pdf   <-  Pregnancy Induced Hypertension
+breech.pdf   <-  Breech Presentation
+postpartum-bleeding.pdf   <-  Postpartum Bleeding
+infertility.pdf   <-  Infertility
+std.pdf   <-  Sexually Transmitted Diseases
+genital-prolapse.pdf   <-  Genital Prolapse
+menstrual-disorder.pdf   <-  Menstrual Disorder
+
+## nursing-practical  (تمريض نسا عملي)
+antenatal-assessment.pdf   <-  Antenatal Assessment
+abdominal-examination.pdf   <-  Abdominal Examination
+fetal-heart-rate.pdf   <-  Fetal Heart Rate Assessment
+breast-care.pdf   <-  Breast Care
+breast-examination.pdf   <-  Breast Examination
+pitting-edema.pdf   <-  Pitting Edema During Pregnancy
+perineal-care.pdf   <-  Perineal Care
+uterine-contractions.pdf   <-  Palpation of Uterine Contractions
+oxytocin.pdf   <-  Administration of Oxytocin
+vaginal-examination.pdf   <-  Vaginal Examination
+partograph.pdf   <-  Partograph
+second-stage.pdf   <-  Handling the Second Stage of Labor
+episiotomy.pdf   <-  Episiotomy
+newborn-care.pdf   <-  Immediate Care of the Newborn
+placental-examination.pdf   <-  Placental Examination
+cesarean.pdf   <-  Cesarean Section (C/S)
+postpartum-assessment.pdf   <-  Postpartum Assessment
+
+## medicine  (طب نسا)
+pregnancy-changes.pdf   <-  Pregnancy Changes
+bleeding-pregnancy.pdf   <-  Bleeding in Pregnancy
+medical-disorders.pdf   <-  Medical Disorders
+contraception.pdf   <-  Contraception
+genital-tract-infection.pdf   <-  Genital Tract Infection
+
+## medicine-bank  (بنك طب النسا)
+physiology-pregnancy.pdf   <-  Physiology of Pregnancy
+bleeding-early-pregnancy.pdf   <-  Bleeding in Early Pregnancy
+antepartum-hemorrhage.pdf   <-  Antepartum Hemorrhage
+diabetes-pregnancy.pdf   <-  Diabetes in Pregnancy
+hypertensive-disorders.pdf   <-  Hypertensive Disorders in Pregnancy
+normal-vaginal-delivery.pdf   <-  Normal Vaginal Delivery (Labour)
+puerperium.pdf   <-  The Puerperium (Postpartum)
+pph.pdf   <-  Postpartum Hemorrhage (PPH)
+contraception-bank.pdf   <-  Contraception
+gyn-presentations.pdf   <-  Common Gynecological Presentations
+infertility-bank.pdf   <-  Infertility
+gyn-infections.pdf   <-  Gynecological Infections
+
+## teaching  (استراتيجيات)
+intro-teaching.pdf   <-  Introduction to Teaching & Learning Process
+learners-characteristics.pdf   <-  Learners Characteristics
+teaching-principles.pdf   <-  Teaching and Learning Principles
+learning-domains.pdf   <-  Learning Domains
+goals-objectives.pdf   <-  Educational Goals and Objectives
+traditional-methods.pdf   <-  Traditional Teaching Methods
+creative-methods.pdf   <-  Creative Teaching Methods
+assessment.pdf   <-  Assessment for Teaching
+evaluation.pdf   <-  Evaluation
+micro-teaching.pdf   <-  Micro-Teaching
+
+## informatics  (معلوماتية)
+overview-informatics.pdf   <-  Overview of Informatics and Educational Technology
+role-informatics.pdf   <-  Role of Nursing Informatics in Nursing Education
+educational-technology.pdf   <-  Educational Technology in Nursing
+ai-technologies.pdf   <-  Artificial Intelligence and Technologies in Nursing
+e-learning.pdf   <-  E-learning, Blended Learning and Mobile Learning
+needed-resources.pdf   <-  Needed Resources for Nursing Informatics
+privacy-security.pdf   <-  Privacy, Security, and Ethics in Nursing Informatics
+health-domains.pdf   <-  Domains of Health Informatics
+ehr.pdf   <-  Electronic Health Records
+clinical-decision.pdf   <-  Clinical Decision-Making in Nursing Informatics
+competencies.pdf   <-  Nursing Informatics Competencies
+oer-moocs.pdf   <-  OER and MOOCs
+
+## research  (بحث علمي)
+intro-research.pdf   <-  Introduction to the Research Process
+research-problem.pdf   <-  Research Problem
+literature-review.pdf   <-  Literature Review
+ebp.pdf   <-  Evidence-Based Practice
+research-design.pdf   <-  Research Design
+population-sampling.pdf   <-  Population & Sampling
+ethics.pdf   <-  Ethical Considerations in Research
+data-collection.pdf   <-  Data Collection and Analysis
+reliability-validity.pdf   <-  Reliability & Validity
+
+## psychology  (علم نفس المرأة)
+adolescents-psychology.pdf   <-  Adolescents Woman Psychology
+teenage-pregnancy.pdf   <-  Teenage Pregnancy
+pregnancy-labour-psychology.pdf   <-  Psychological Aspects of Pregnancy and Labour
+postnatal-psychology.pdf   <-  Psychological Aspects of Postnatal
+mother-infant-relationship.pdf   <-  Mother and Infant Relationship
+menopause-psychology.pdf   <-  Psychological Aspects of Menopause
+defence-mechanism.pdf   <-  Defence Mechanism
+anxiety-stress.pdf   <-  Anxiety and Stress
+psychogenic-infertility.pdf   <-  Psychogenic Infertility
+violence-maternity.pdf   <-  Violence during Maternity Cycle
+harassment.pdf   <-  Harassment
+
+## english  (اللغة الانجليزية)
+unit-1.pdf   <-  Unit 1
+unit-2.pdf   <-  Unit 2
+unit-3.pdf   <-  Unit 3
+unit-4.pdf   <-  Unit 4
+unit-5.pdf   <-  Unit 5
+unit-6.pdf   <-  Unit 6

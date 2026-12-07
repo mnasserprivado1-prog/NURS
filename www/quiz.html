@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حل الأسئلة</title>
+<link rel="stylesheet" href="css/style.css?v=2">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<header class="site-header small">
+  <a href="#" id="backToSubject" class="back-link">→ المحاضرات</a>
+  <h1 id="quizTitle">المحاضرة</h1>
+  <p class="byline" id="quizSubtitle"></p>
+  <div class="header-actions">
+    <button type="button" id="accountBtn" class="account-btn" onclick="openAccountModal()">🔐 تسجيل الدخول والتقدم</button>
+    <button type="button" class="theme-toggle" onclick="
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      this.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    ">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="prevAttemptBanner" class="prev-attempt-banner hidden"></div>
+
+  <section id="modeSelect" class="mode-select">
+    <h2 class="section-title">اختر نوع الأسئلة</h2>
+    <div class="mode-buttons">
+      <button class="mode-btn" data-mode="mcq">MCQ</button>
+      <button class="mode-btn" data-mode="tf">True / False</button>
+      <button class="mode-btn" data-mode="all">الكل</button>
+    </div>
+    <div class="fc-link-wrap">
+      <a id="flashcardsLink" class="fc-open-btn" href="#">🃏 Flash Cards — أهم معلومات المحاضرة</a>
+    </div>
+  </section>
+
+  <section id="quizArea" class="quiz-area hidden">
+    <div class="quiz-progress">
+      <span id="progressText"></span>
+      <div class="progress-bar"><div id="progressFill"></div></div>
+      <span id="scoreText">الدرجة: 0</span>
+    </div>
+    <div class="question-card" id="questionCard"></div>
+    <div class="feedback hidden" id="feedback"></div>
+    <div class="quiz-actions">
+      <button id="nextBtn" class="btn-primary hidden">السؤال التالي</button>
+    </div>
+  </section>
+
+  <section id="resultArea" class="result-area hidden">
+    <h2>النتيجة النهائية</h2>
+    <div class="result-circle"><span id="finalScore">0</span></div>
+    <p id="finalPercent"></p>
+    <p id="finalStatus"></p>
+    <div class="result-actions">
+      <button id="retryBtn" class="btn-primary">إعادة الحل من الأول</button>
+      <button id="retryWrongBtn" class="btn-primary hidden">حل الأسئلة الغلط فقط</button>
+      <button id="toggleReviewBtn" class="btn-secondary hidden">إظهار / إخفاء الأخطاء</button>
+      <a href="#" id="backBtn" class="btn-secondary">العودة للمحاضرات</a>
+    </div>
+
+    <div id="reviewSection" class="review-section hidden">
+      <h3 id="reviewTitle">مراجعة الأسئلة اللي غلطت فيها</h3>
+      <p class="review-sub">الأسئلة اللي إجابتك فيها كانت غلط:</p>
+      <div id="wrongQuestionsList" class="wrong-questions-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Maternal Platform · by MN &amp; M.SH</p>
+</footer>
+
+<script src="js/data/registry.js"></script>
+<script src="js/auth-progress.js"></script>
+<script src="js/app.js"></script>
+<script>
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = '☀️';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختيار المحاضرة</title>
+<link rel="stylesheet" href="css/style.css?v=3">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+<header class="site-header small">
+  <a href="index.html" class="back-link">→ الرئيسية</a>
+  <h1 id="subjectTitle">المادة</h1>
+  <p class="byline">by MN &amp; M.SH</p>
+  <div class="header-actions">
+    <button type="button" id="accountBtn" class="account-btn" onclick="openAccountModal()">🔐 تسجيل الدخول والتقدم</button>
+    <button type="button" class="theme-toggle" onclick="
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      this.textContent = isDark ? '☀️' : '🌙';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    ">🌙</button>
+  </div>
+</header>
+
+<main class="container">
+  <div id="subjectProgressBanner" class="subject-progress-banner"></div>
+  <h2 class="section-title">اختر المحاضرة</h2>
+  <div id="lecturesList" class="lectures-list"></div>
+  <div class="pdf-section">
+    <a id="pdfBtn" class="pdf-open-btn" href="#">📄 PDF — المحاضرات</a>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Maternal Platform · by MN &amp; M.SH</p>
+</footer>
+
+<script src="js/data/registry.js"></script>
+<script src="js/auth-progress.js"></script>
+<script>
+  if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+    const btn = document.querySelector('.theme-toggle');
+    if (btn) btn.textContent = '☀️';
+  }
+
+  window.renderSubjectLectures = function () {
+    const subjectId = new URLSearchParams(location.search).get("subject");
+    const subject = SUBJECTS[subjectId];
+    if (!subject) { location.href = "index.html"; return; }
+
+    document.title = subject.titleAr;
+    const pdfBtn = document.getElementById("pdfBtn");
+    if (pdfBtn) pdfBtn.href = `pdfs.html?subject=${subjectId}`;
+    document.getElementById("subjectTitle").textContent =
+      subject.titleAr + " — " + subject.titleEn;
+
+    const st = getSubjectStats(subjectId);
+    const banner = document.getElementById("subjectProgressBanner");
+    if (banner) {
+      banner.innerHTML = `
+        <div class="spb-top">
+          <span>تقدمك في ${subject.titleAr}: ${st.completed} من ${st.total} محاضرة</span>
+          <span>${st.percent}%</span>
+        </div>
+        <div class="spb-bar">
+          <div class="spb-fill" style="width:${st.percent}%"></div>
+        </div>
+      `;
+    }
+
+    const list = document.getElementById("lecturesList");
+    list.innerHTML = "";
+
+    const isSubjectAvailable = typeof AVAILABLE_SUBJECTS !== "undefined" && AVAILABLE_SUBJECTS.includes(subjectId);
+
+    subject.lectures.forEach((lec, i) => {
+      if (isSubjectAvailable) {
+        const prog = getLectureProgress(subjectId, lec.id);
+        const a = document.createElement("a");
+        a.className = "lecture-item" + (prog && prog.passed ? " solved-item" : "");
+        a.href = `quiz.html?subject=${subjectId}&lecture=${lec.id}`;
+
+        let badgesHtml = `<span class="lecture-meta">MCQ + T/F</span>`;
+        if (prog) {
+          const statusClass = prog.passed ? "solved" : "attempted";
+          const statusText = prog.passed
+            ? `✅ تم الحل (${prog.bestPercent}%)`
+            : `📝 محاولة (${prog.bestPercent}%)`;
+          badgesHtml = `
+            <div class="lecture-badges">
+              <span class="lec-status-badge ${statusClass}">${statusText}</span>
+              <span class="lec-retry-tag">حل تاني ↻</span>
+            </div>
+          `;
+        }
+
+        a.innerHTML = `
+          <span class="lecture-num">${i + 1}</span>
+          <span class="lecture-name">${lec.title}</span>
+          ${badgesHtml}
+        `;
+        const row = document.createElement("div");
+        row.className = "lecture-row";
+        a.style.flex = "1";
+        const fc = document.createElement("a");
+        fc.className = "lecture-cards-btn";
+        fc.href = `flashcards.html?subject=${subjectId}&lecture=${lec.id}`;
+        fc.innerHTML = "🃏 <span>كاردز</span>";
+        fc.title = "Flash Cards";
+        row.appendChild(a);
+        row.appendChild(fc);
+        list.appendChild(row);
+      } else {
+        const div = document.createElement("div");
+        div.className = "lecture-item unavailable";
+        div.innerHTML = `
+          <span class="lecture-num">${i + 1}</span>
+          <span class="lecture-name">${lec.title}</span>
+          <span class="lecture-meta">قريباً</span>
+        `;
+        list.appendChild(div);
+      }
+    });
+  };
+
+  window.renderSubjectLectures();
+</script>
+</body>
+</html>
